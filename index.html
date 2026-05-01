@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>#CiberAbsurdo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #CED7DF;
+      color: #1A283C;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #1A283C;
+      color: white;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 120px 10% 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1A283C, #8C9AA6);
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #CED7DF;
+      color: #1A283C;
+      padding: 14px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .dark-btn {
+      background: #1A283C;
+      color: white;
+    }
+
+    .dark-btn:hover {
+      background: #8C9AA6;
+      color: #1A283C;
+      transform: scale(1.08);
+    }
+
+    .datos {
+      background: #CED7DF;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: white;
+      border-radius: 22px;
+      padding: 35px;
+      box-shadow: 0 10px 25px rgba(26,40,60,0.15);
+      transition: all 0.3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 16px 35px rgba(26,40,60,0.25);
+    }
+
+    .stat h3 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .actuar {
+      background: #1A283C;
+      color: white;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .step {
+      background: #CED7DF;
+      color: #1A283C;
+      padding: 25px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      transform: scale(1.05);
+      background: white;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      background: #1A283C;
+      color: white;
+      border-radius: 50%;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    /* BOTONES FINALES ARREGLADOS */
+    .volver {
+      margin-top: 45px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* BOTÓN VOLVER FLOTANTE */
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1A283C;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* COMENTARIOS FLOTANTES */
+    .floating-comments {
+      position: relative;
+      height: 120px;
+      margin: 20px 0;
+    }
+
+    .float-comment {
+      position: absolute;
+      background: rgba(206,215,223,0.2);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    .c1 { left: 10%; top: 10px; }
+    .c2 { right: 10%; top: 0; }
+    .c3 { left: 25%; bottom: 10px; }
+    .c4 { right: 25%; bottom: 20px; }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 0.5; }
+    }
+
+    @media (max-width: 900px) {
+      .stats, .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    nav a.active {
+     color: #CED7DF;
+    }
+
+    nav a.active::after {
+     width: 100%;
+    }
+
+    .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 10px;
+        background: white;
+        color: #1A283C;
+        padding: 10px 15px;
+        z-index: 2000;
+        border-radius: 8px;
+        font-weight: 700;
+    }
+
+    .skip-link:focus {
+        left: 20px;
+    }
+
+    a:focus,
+    button:focus {
+     outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    .datos a:focus {
+      outline: 3px solid #1A283C;
+    }
+
+    .back-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: #1A283C;
+        color: white;
+        padding: 12px 18px;
+         border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        z-index: 1000;
+    }
+
+    /* RESPONSIVE GENERAL */
+@media (max-width: 900px) {
+  header {
+    padding: 14px 18px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    margin-left: 0;
+    font-size: 0.85rem;
+  }
+
+  .page {
+    padding: 130px 7% 60px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .floating-comments {
+    height: 170px;
+  }
+
+  .float-comment {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+  }
+
+  .stats,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .stat,
+  .step {
+    padding: 25px;
+  }
+
+  .volver {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: fit-content;
+  }
+}
+
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 480px) {
+  header h3 {
+    font-size: 1rem;
+  }
+
+  nav a {
+    font-size: 0.78rem;
+  }
+
+  .page {
+    padding: 140px 6% 55px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+  }
+
+  .back-top {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+<header>
+    <h3>#CiberAbsurdo</h3>
+        <nav aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#datos">Datos</a>
+          <a href="#actuar">Qué hacer</a>
+        </nav>
+</header>
+
+<main id="contenido-principal">
+    <!-- aquí van tus secciones -->
+ <!-- INICIO -->
+<section id="inicio" class="page hero">
+  <h1>En la calle sería absurdo.<br>En redes también.</h1>
+
+  <div class="floating-comments" aria-hidden="true">
+    <span class="float-comment c1">“Das asco”</span>
+    <span class="float-comment c2">“Es solo humor”</span>
+    <span class="float-comment c3">“Menuda pinta”</span>
+    <span class="float-comment c4">“¿Eso lo dirías a la cara?”</span>
+  </div>
+
+  <div class="buttons">
+    <a href="#datos" class="btn">Ver datos</a>
+    <a href="#actuar" class="btn">Cómo actuar</a>
+  </div>
+</section>
+
+<!-- DATOS -->
+<section id="datos" class="page datos">
+  <h2>El ciberacoso en cifras</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>10,3%</h3>
+      <p>de adolescentes han sufrido ciberacoso.</p>
+    </div>
+
+    <div class="stat">
+      <h3>46,4%</h3>
+      <p>de víctimas físicas también sufren acoso digital.</p>
+    </div>
+
+    <div class="stat">
+      <h3>21,1%</h3>
+      <p>han pensado en quitarse la vida.</p>
+    </div>
+  </div>
+
+  <div class="volver">
+    <a href="#inicio" class="btn dark-btn">Volver al inicio</a>
+    <a href="#actuar" class="btn dark-btn">Siguiente</a>
+  </div>
+</section>
+
+</main>
+
+<!-- PÁGINA DE QUÉ HACER -->
+  <section id="actuar" class="page actuar">
+    <h2>¿Qué hacer ante el ciberacoso?</h2>
+    <p>
+      La campaña no solo busca generar impacto, sino también ofrecer
+      recursos básicos para actuar ante una situación de ciberacoso.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span>1</span>
+        <h3>Guarda pruebas</h3>
+        <p>Haz capturas de pantalla y conserva mensajes, enlaces o perfiles.</p>
+      </div>
+
+      <div class="step">
+        <span>2</span>
+        <h3>No respondas impulsivamente</h3>
+        <p>Evita entrar en una dinámica que pueda aumentar la agresión.</p>
+      </div>
+
+      <div class="step">
+        <span>3</span>
+        <h3>Bloquea y denuncia</h3>
+        <p>Usa las herramientas de la plataforma para reportar el contenido.</p>
+      </div>
+
+      <div class="step">
+        <span>4</span>
+        <h3>Pide ayuda</h3>
+        <p>Habla con familia, profesorado, amistades o profesionales.</p>
+      </div>
+    </div>
+
+    <div class="volver">
+      <a href="#datos" class="btn">Volver a datos</a>
+      <a href="#inicio" class="btn">Volver al inicio</a>
+    </div>
+  </section>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav a");
+    
+    window.addEventListener("scroll", () => {
+      let current = "";
+    
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (scrollY >= sectionTop - 150) {
+          current = section.getAttribute("id");
+        }
+      });
+    
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+    </script>
+
+  <footer>
+    <p>#CiberAbsurdo · Campaña de sensibilización contra el ciberacoso</p>
+  </footer>
+
+
+<a href="#inicio" class="back-top" aria-label="Volver al inicio de la página">↑ Volver</a>
+
+
+</body>
+</html>
