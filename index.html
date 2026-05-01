@@ -294,15 +294,6 @@
     font-size: 2.4rem;
   }
 
-  .floating-comments {
-    height: 170px;
-  }
-
-  .float-comment {
-    font-size: 0.75rem;
-    padding: 8px 12px;
-  }
-
   .stats,
   .steps {
     grid-template-columns: 1fr;
@@ -366,6 +357,39 @@
     bottom: 12px;
     padding: 10px 14px;
     font-size: 0.8rem;
+  }
+}
+
+/* ARREGLO GLOBOS EN MÓVIL */
+@media (max-width: 600px) {
+  .floating-comments {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    height: auto;
+    margin: 25px auto 35px;
+    max-width: 280px;
+  }
+
+  .float-comment {
+    position: static;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    animation: float 6s infinite ease-in-out;
+  }
+
+  .c1,
+  .c2,
+  .c3,
+  .c4 {
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
   }
 }
 
